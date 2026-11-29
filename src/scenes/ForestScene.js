@@ -82,6 +82,7 @@ export class ForestScene extends Phaser.Scene {
     this.game.events.on("pause-game", this.pauseGame, this);
     this.game.events.on("resume-game", this.resumeGame, this);
     this.game.events.on("restart-game", this.restartGame, this);
+    this.game.events.on("touch-interact", this.handleInteract, this);
 
     this.game.events.emit("shard-count", 0);
     this.game.events.emit("interaction-hint", "Explore the forest. Find the three Echo Shards.");
@@ -95,6 +96,11 @@ export class ForestScene extends Phaser.Scene {
   pauseGame() { this.scene.pause(); }
   resumeGame() { this.scene.resume(); }
   restartGame() { this.scene.restart(); }
+  handleInteract() {
+    if (Phaser.Math.Distance.Between(this.player.x, this.player.y, 1515, 350) < 150) {
+      this.game.events.emit("interaction-hint", this.found === 3 ? "The gate responds to the three Echo Shards." : "The gate is still waiting for " + (3 - this.found) + " more Echo Shard(s).");
+    }
+  }
 
   update() {
     if (!this.player?.body || !this.keys) return;
@@ -114,5 +120,6 @@ export class ForestScene extends Phaser.Scene {
       body.setVelocityX(0);
     }
     if ((jumpPressed || this.touch.jump) && body.blocked.down) body.setVelocityY(-510);
+    if (Phaser.Input.Keyboard.JustDown(this.keys.E)) this.handleInteract();
   }
 }
