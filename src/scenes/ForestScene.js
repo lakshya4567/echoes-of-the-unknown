@@ -13,7 +13,7 @@ export class ForestScene extends Phaser.Scene {
     this.seed = data.seed || "ECHO-2026";
     this.random = createRandom(this.seed);
     this.found = 0;
-    this.shards = this.physics.add.group();
+    this.shards = this.physics.add.group({ allowGravity: false, immovable: true });
     this.level = LEVELS[0];
   }
 
@@ -176,11 +176,25 @@ export class ForestScene extends Phaser.Scene {
     this.physics.add.existing(groundCollider, true);
     this.platforms.add(groundCollider);
 
-    let x = 420;
-    for (let i = 0; i < 13; i += 1) {
-      x += randomBetween(this.random, 270, 350);
-      const y = randomBetween(this.random, 475, 530);
-      const width = randomBetween(this.random, 130, 205);
+    // Hand-designed route: these coordinates stay identical for every seed.
+    const layout = [
+      { x: 520, y: 548, width: 170 },
+      { x: 820, y: 510, width: 160 },
+      { x: 1110, y: 470, width: 180 },
+      { x: 1450, y: 525, width: 190 },
+      { x: 1780, y: 490, width: 160 },
+      { x: 2100, y: 545, width: 190 },
+      { x: 2440, y: 500, width: 180 },
+      { x: 2780, y: 460, width: 170 },
+      { x: 3120, y: 525, width: 200 },
+      { x: 3470, y: 485, width: 170 },
+      { x: 3810, y: 540, width: 190 },
+      { x: 4160, y: 500, width: 180 },
+      { x: 4510, y: 465, width: 190 },
+      { x: 4800, y: 530, width: 170 }
+    ];
+
+    layout.forEach(({ x, y, width }) => {
       const platform = this.add.container(x, y).setDepth(5);
       const shadow = this.add.ellipse(4, 13, width + 12, 17, 0x14251b, 0.42);
       const rock = this.add.rectangle(0, 4, width, 23, 0x514c38).setStrokeStyle(1, 0x77734f, 0.9);
@@ -197,10 +211,11 @@ export class ForestScene extends Phaser.Scene {
         grass.strokePath();
       }
       platform.add([shadow, rock, soil, moss, grass]);
+
       const collider = this.add.rectangle(x, y, width, 22, 0xffffff, 0);
       this.physics.add.existing(collider, true);
       this.platforms.add(collider);
-    }
+    });
   }
 
   createPlayer() {
@@ -256,10 +271,14 @@ export class ForestScene extends Phaser.Scene {
       shard.add([glow, halo, crystal, shine]);
       this.physics.add.existing(shard);
       shard.body.setAllowGravity(false);
+      shard.body.setImmovable(true);
       shard.body.setCircle(22);
-      shard.body.setOffset(-22, -22);
       this.shards.add(shard);
-      this.tweens.add({ targets: shard, y: 525, duration: 1250, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
+      // Re-apply after group insertion so group defaults cannot enable gravity.
+      shard.body.setAllowGravity(false);
+      shard.body.setImmovable(true);
+      shard.body.setCollideWorldBounds(true);
+      this.tweens.add({ targets: shard, y: 527, duration: 1250, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });
     });
   }
 
