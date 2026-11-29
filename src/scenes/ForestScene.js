@@ -13,7 +13,7 @@ export class ForestScene extends Phaser.Scene {
     this.seed = data.seed || "ECHO-2026";
     this.random = createRandom(this.seed);
     this.found = 0;
-    this.shards = [];
+    this.shards = this.physics.add.group();
     this.level = LEVELS[0];
   }
 
@@ -138,7 +138,7 @@ export class ForestScene extends Phaser.Scene {
       shard.body.setCircle(22);
       shard.body.setOffset(-22, -22);
       shard.setDepth(4);
-      this.shards.push(shard);
+      this.shards.add(shard);
     });
   }
 
