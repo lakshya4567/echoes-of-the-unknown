@@ -5,7 +5,7 @@ export class ForestScene extends Phaser.Scene {
   constructor() { super("ForestScene"); }
 
   preload() {
-    this.load.image("forest-level", "/assets/forest-level.png");
+    this.load.image("forest-level", `${import.meta.env.BASE_URL}assets/forest-level.png`);
   }
 
   create() {
