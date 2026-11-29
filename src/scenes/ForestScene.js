@@ -1,3 +1,5 @@
+import { createCollisionMap } from "../collisionMap.js";
+
 const IMAGE_WIDTH = 1648;
 const IMAGE_HEIGHT = 928;
 
@@ -13,22 +15,7 @@ export class ForestScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
     this.cameras.main.setBounds(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
 
-    this.platforms = this.physics.add.staticGroup();
-    // Invisible collision surfaces aligned to the grassy/stone tops in the artwork.
-    [
-      [190, 535, 390, 24],   // starting ledge
-      [520, 555, 280, 20],   // wooden bridge
-      [520, 775, 285, 22],   // lower path
-      [790, 680, 250, 22],   // lower central ledge
-      [1000, 425, 360, 22],  // upper ruin platform
-      [800, 270, 165, 20],   // floating island
-      [1390, 780, 520, 22],  // floor inside the lower-right crystal alcove
-      [1525, 425, 300, 22]   // gate approach
-    ].forEach(([x, y, w, h]) => {
-      const surface = this.add.zone(x, y, w, h);
-      this.physics.add.existing(surface, true);
-      this.platforms.add(surface);
-    });
+    this.platforms = createCollisionMap(this);
 
     this.player = this.add.container(205, 486).setDepth(5);
     this.player.add([
