@@ -70,12 +70,7 @@ for (const button of document.querySelectorAll("[data-control]")) {
   ["pointerup", "pointerleave", "pointercancel"].forEach(type => button.addEventListener(type, release));
 }
 game.events.on("shard-count", count => {
-  const countNode = document.querySelector("#shard-count-live");
-  if (countNode) countNode.textContent = count + " / 3";
-});
-game.events.on("interaction-hint", text => {
-  const hint = document.querySelector("#interaction-hint-live");
-  if (hint) hint.textContent = text;
+  document.querySelector("#live-shard-count").textContent = count + " / 3";
 });
 game.events.on("level-complete", () => completePanel.classList.remove("hidden"));
 window.addEventListener("beforeunload", () => game.destroy(true));
