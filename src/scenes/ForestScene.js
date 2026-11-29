@@ -184,11 +184,11 @@ export class ForestScene extends Phaser.Scene {
     this.movableObjects = this.physics.add.group({ allowGravity: true });
     // Puzzle 1: push the stone onto the old pressure plate to lift the fallen tree.
     this.stone = this.makeMovable(700, 580, 48, 42, 0x777967, "stone");
-    this.treePlate = this.add.rectangle(1010, 615, 90, 10, 0xb5a36e).setDepth(3);
-    this.add.text(1010, 590, "STONE MARK", { fontFamily: "monospace", fontSize: "10px", color: "#e0d5a2" }).setOrigin(0.5).setDepth(4);
-    this.fallenTree = this.add.container(930, 560).setDepth(4);
+    this.treePlate = this.add.rectangle(810, 615, 90, 10, 0xb5a36e).setDepth(3);
+    this.add.text(810, 590, "STONE MARK", { fontFamily: "monospace", fontSize: "10px", color: "#e0d5a2" }).setOrigin(0.5).setDepth(4);
+    this.fallenTree = this.add.container(900, 560).setDepth(4);
     this.fallenTree.add([this.add.rectangle(0,0,260,42,0x59432f).setAngle(-8), this.add.circle(-105,-10,24,0x6d5738), this.add.circle(110,8,19,0x6d5738)]);
-    this.treeBlocker = this.add.rectangle(920, 580, 210, 42, 0xffffff, 0);
+    this.treeBlocker = this.add.rectangle(900, 580, 180, 42, 0xffffff, 0);
     this.physics.add.existing(this.treeBlocker, true);
     this.platforms.add(this.treeBlocker);
 
@@ -197,14 +197,14 @@ export class ForestScene extends Phaser.Scene {
     this.wheel = this.add.container(2440, 520).setDepth(5);
     this.wheel.add([this.add.circle(0,0,45,0x3f4a3b).setStrokeStyle(8,0x8c9667), this.add.circle(0,0,10,0xb6b783)]);
     for (let a=0;a<4;a++) this.wheel.add(this.add.rectangle(0,0,8,78,0x9a9b6c).setAngle(a*45));
-    this.water = this.add.rectangle(2360, 616, 380, 8, 0x76c6bd, 0.55).setDepth(2);
+    this.water = this.add.rectangle(2360, 616, 380, 8, 0x76c6bd, 0.55).setDepth(2);\n    this.waterBarrier = this.add.rectangle(2530, 560, 55, 150, 0xffffff, 0);\n    this.physics.add.existing(this.waterBarrier, true); this.platforms.add(this.waterBarrier);
     this.sluiceLabel = this.add.text(2440, 465, "SLUICE", { fontFamily:"monospace",fontSize:"11px",color:"#d3e5c5" }).setOrigin(0.5).setDepth(6);
 
     // Puzzle 3: move the fallen branch into its socket to draw the roots apart.
     this.branch = this.makeMovable(3330, 580, 86, 24, 0x76563a, "branch");
     this.rootDoor = this.add.container(3690, 560).setDepth(5);
     for (let i=0;i<5;i++) this.rootDoor.add(this.add.rectangle((i-2)*25,0,15,140,0x4b5a34).setAngle((i-2)*8));
-    this.rootSocket = this.add.rectangle(3590, 615, 100, 10, 0x9e9b66).setDepth(3);
+    this.rootSocket = this.add.rectangle(3590, 615, 100, 10, 0x9e9b66).setDepth(3);\n    this.rootBarrier = this.add.rectangle(3710, 560, 65, 150, 0xffffff, 0);\n    this.physics.add.existing(this.rootBarrier, true); this.platforms.add(this.rootBarrier);
     this.add.text(3590,590,"ROOT SOCKET",{fontFamily:"monospace",fontSize:"10px",color:"#d5d3a0"}).setOrigin(0.5).setDepth(4);
 
     // Puzzle 4: three rings repeat symbols from the ruin wall. E rotates the nearby ring.
@@ -223,7 +223,7 @@ export class ForestScene extends Phaser.Scene {
     }
     this.add.text(4820, 390, "MATCH THE WALL: △  ○  ◈", {fontFamily:"monospace",fontSize:"12px",color:"#e0dfb0"}).setOrigin(0.5).setDepth(7);
     this.ringTargets = targets;
-    this.ruinDoor = this.add.rectangle(5050, 560, 28, 150, 0x46513b).setDepth(5);
+    this.ruinDoor = this.add.rectangle(5050, 560, 45, 150, 0x46513b).setDepth(5);\n    this.ruinBarrier = this.add.rectangle(5050, 560, 50, 150, 0xffffff, 0);\n    this.physics.add.existing(this.ruinBarrier, true); this.platforms.add(this.ruinBarrier);
   }
 
   createEchoShards() {
