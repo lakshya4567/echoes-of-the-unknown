@@ -11,6 +11,13 @@
     <div id="app">
       <div id="game-shell">
         <div id="game"></div>
+        <div id="image-controls" aria-label="Game controls">
+          <button class="hitbox hit-left" data-control="left" aria-label="Move left"></button>
+          <button class="hitbox hit-right" data-control="right" aria-label="Move right"></button>
+          <button class="hitbox hit-jump" data-control="jump" aria-label="Jump"></button>
+          <button class="hitbox hit-interact" data-control="interact" aria-label="Interact"></button>
+          <button class="hitbox hit-pause" id="pause-hitbox" aria-label="Pause game"></button>
+        </div>
         <div id="overlay" class="overlay">
           <div class="menu-panel">
             <p class="eyebrow">CHAPTER 01 · THE FORGOTTEN FOREST</p>
@@ -20,15 +27,12 @@
             <p class="small-note">Explore carefully. The environment holds the clues.</p>
           </div>
         </div>
-        <div id="game-hud" class="game-hud hidden">
-          <div class="hud-top">
-            <div><span class="hud-kicker">CHAPTER 01</span><strong id="level-name">THE FORGOTTEN FOREST</strong></div>
-            <div class="seed-pill">ECHOES OF THE UNKNOWN</div>
-          </div>
-          <div class="objective"><span class="objective-dot"></span><span id="objective-text">Explore the forest</span><strong id="shard-count">0 / 3</strong></div>
-          <div class="bottom-hud">
-            <div id="interaction-hint" class="interaction-hint">A quiet forest. Something is calling…</div>
-            <div class="controls-hint">MOVE A / D OR ← / → <span>JUMP W / ↑ / SPACE</span> <span>E INTERACT / GRAB</span> <span>R RESTART</span></div>
+        <div id="pause-panel" class="overlay hidden">
+          <div class="menu-panel">
+            <p class="eyebrow">JOURNEY PAUSED</p>
+            <h2>TAKE A BREATH.</h2>
+            <button id="resume-button">RESUME <span>▶</span></button>
+            <button id="restart-button">RESTART LEVEL</button>
           </div>
         </div>
         <div id="complete-panel" class="overlay hidden">
