@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101a19" />
-    <meta name="description" content="Explore ten mysterious worlds in Echoes of the Unknown, a cinematic seed-generated 2D browser adventure." />
+    <meta name="description" content="Explore the forgotten forest in Echoes of the Unknown, a cinematic 2D exploration adventure." />
     <title>Echoes of the Unknown</title>
   </head>
   <body>
@@ -13,28 +13,29 @@
         <div id="game"></div>
         <div id="overlay" class="overlay">
           <div class="menu-panel">
-            <p class="eyebrow">A CINEMATIC EXPLORATION ADVENTURE</p>
+            <p class="eyebrow">CHAPTER 01 · THE FORGOTTEN FOREST</p>
             <h1>ECHOES <span>OF THE</span><br />UNKNOWN</h1>
-            <p class="intro">A forgotten world is waiting to be heard.</p>
-            <label for="seed-input">WORLD SEED</label>
-            <input id="seed-input" maxlength="32" value="ECHO-2026" autocomplete="off" />
-            <button id="start-button">BEGIN JOURNEY <span>→</span></button>
-            <p class="small-note">Every seed creates a world. Reuse a seed to revisit it.</p>
+            <p class="intro">A forgotten forest is waiting to be heard. Find the three Echo Shards and awaken the ancient gate.</p>
+            <button id="start-button">ENTER THE FOREST <span>→</span></button>
+            <p class="small-note">Explore carefully. The environment holds the clues.</p>
           </div>
         </div>
         <div id="game-hud" class="game-hud hidden">
           <div class="hud-top">
-            <div><span class="hud-kicker">CURRENT JOURNEY</span><strong id="level-name">01 · THE FORGOTTEN FOREST</strong></div>
-            <div class="seed-pill">SEED <strong id="hud-seed">ECHO-2026</strong></div>
+            <div><span class="hud-kicker">CHAPTER 01</span><strong id="level-name">THE FORGOTTEN FOREST</strong></div>
+            <div class="seed-pill">ECHOES OF THE UNKNOWN</div>
           </div>
-          <div class="objective"><span class="objective-dot"></span><span id="objective-text">Find the Echo Shards</span><strong id="shard-count">0 / 3</strong></div>
-          <div class="controls-hint">MOVE A / D OR ← / → <span>JUMP W / ↑ / SPACE</span> <span>RESTART R</span></div>
+          <div class="objective"><span class="objective-dot"></span><span id="objective-text">Explore the forest</span><strong id="shard-count">0 / 3</strong></div>
+          <div class="bottom-hud">
+            <div id="interaction-hint" class="interaction-hint">A quiet forest. Something is calling…</div>
+            <div class="controls-hint">MOVE A / D OR ← / → <span>JUMP W / ↑ / SPACE</span> <span>E INTERACT / GRAB</span> <span>R RESTART</span></div>
+          </div>
         </div>
         <div id="complete-panel" class="overlay hidden">
           <div class="menu-panel completion">
             <p class="eyebrow">A MEMORY RESTORED</p>
             <h2>THE GATE<br />REMEMBERS.</h2>
-            <p class="intro">You found the echoes hidden in this forest.</p>
+            <p class="intro">The first signal answers. But its source lies far beyond this forest.</p>
             <button id="back-button">RETURN TO MENU <span>↗</span></button>
           </div>
         </div>
