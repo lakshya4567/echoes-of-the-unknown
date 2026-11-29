@@ -83,6 +83,13 @@ export class ForestScene extends Phaser.Scene {
     this.game.events.on("resume-game", this.resumeGame, this);
     this.game.events.on("restart-game", this.restartGame, this);
     this.game.events.on("touch-interact", this.handleInteract, this);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.game.events.off("touch-control", this.onTouchControl, this);
+      this.game.events.off("pause-game", this.pauseGame, this);
+      this.game.events.off("resume-game", this.resumeGame, this);
+      this.game.events.off("restart-game", this.restartGame, this);
+      this.game.events.off("touch-interact", this.handleInteract, this);
+    });
 
     this.game.events.emit("shard-count", 0);
     this.game.events.emit("interaction-hint", "Explore the forest. Find the three Echo Shards.");
