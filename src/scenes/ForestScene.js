@@ -92,6 +92,10 @@ export class ForestScene extends Phaser.Scene {
 
   createPlatforms() {
     this.platforms = this.physics.add.staticGroup();
+    // Invisible collision floor matches the illustrated forest ground.
+    const groundCollider = this.add.rectangle(WORLD_WIDTH / 2, GROUND_Y + 48, WORLD_WIDTH, 96, 0xffffff, 0);
+    this.physics.add.existing(groundCollider, true);
+    this.platforms.add(groundCollider);
     const positions = [];
     let x = 380;
     for (let i = 0; i < 13; i += 1) {
@@ -128,7 +132,7 @@ export class ForestScene extends Phaser.Scene {
   createCollectibles() {
     const points = [1050, 2380, 3750];
     points.forEach((x, index) => {
-      const y = index === 1 ? 440 : 535;
+      const y = 535;
       const shard = this.add.container(x, y);
       const glow = this.add.circle(0, 0, 24, 0x9dd9b3, 0.12);
       const crystal = this.add.polygon(0, 0, [0, -18, 12, 0, 0, 18, -12, 0], 0xb8f0d0).setStrokeStyle(2, 0xe2ffe9);
