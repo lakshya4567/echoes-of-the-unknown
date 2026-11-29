@@ -210,8 +210,8 @@ export class ForestScene extends Phaser.Scene {
 
     const figure = this.add.container(0, 0);
     // Original forest wanderer: layered clothes, a small field pack and a long rust-red scarf.
-    const pack = this.add.roundedRect(-13, -8, 14, 25, 5, 0x72513a).setStrokeStyle(2, 0x3e3428);
-    const packFlap = this.add.roundedRect(-14, -18, 13, 9, 3, 0xa17a4e);
+    const pack = this.add.rectangle(-13, -8, 14, 25, 0x72513a).setStrokeStyle(2, 0x3e3428);
+    const packFlap = this.add.rectangle(-14, -18, 13, 9, 0xa17a4e);
     const coat = this.add.polygon(0, 0, [-10, -18, 10, -18, 13, 12, 7, 23, -8, 23, -13, 12], 0xd0bd91).setStrokeStyle(2, 0x64553d);
     const coatShade = this.add.polygon(0, 0, [2, -16, 10, -16, 12, 12, 6, 21, 1, 19], 0x9f916e, 0.65);
     const belt = this.add.rectangle(0, 8, 22, 4, 0x574633);
@@ -224,9 +224,9 @@ export class ForestScene extends Phaser.Scene {
     const eye = this.add.ellipse(6, -31, 2.5, 3.5, 0x2b2923);
     const scarf = this.add.rectangle(1, -20, 22, 7, 0xa9573e).setAngle(-8);
     const scarfTail = this.add.polygon(0, 0, [7, -21, 24, -17, 31, -5, 17, -10], 0xb96649);
-    const arm = this.add.roundedRect(12, -5, 7, 20, 3, 0xc99d79).setAngle(-14);
-    const leftBoot = this.add.roundedRect(-7, 22, 12, 7, 3, 0x4b392c);
-    const rightBoot = this.add.roundedRect(7, 22, 12, 7, 3, 0x4b392c);
+    const arm = this.add.rectangle(12, -5, 7, 20, 0xc99d79).setAngle(-14);
+    const leftBoot = this.add.rectangle(-7, 22, 12, 7, 0x4b392c);
+    const rightBoot = this.add.rectangle(7, 22, 12, 7, 0x4b392c);
     figure.add([pack, packFlap, coat, coatShade, belt, buckle, neck, face, hair, hairCap, hood, eye, scarfTail, scarf, arm, leftBoot, rightBoot]);
     this.player.add(figure);
     this.physics.add.existing(this.player);
