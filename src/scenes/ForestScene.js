@@ -22,7 +22,7 @@ export class ForestScene extends Phaser.Scene {
       [790, 680, 250, 22],   // lower central ledge
       [1000, 425, 360, 22],  // upper ruin platform
       [800, 270, 165, 20],   // floating island
-      [1390, 650, 520, 22],  // lower right path
+      [1390, 780, 520, 22],  // floor inside the lower-right crystal alcove
       [1525, 425, 300, 22]   // gate approach
     ].forEach(([x, y, w, h]) => {
       const surface = this.add.zone(x, y, w, h);
@@ -121,5 +121,6 @@ export class ForestScene extends Phaser.Scene {
     }
     if ((jumpPressed || this.touch.jump) && body.blocked.down) body.setVelocityY(-510);
     if (Phaser.Input.Keyboard.JustDown(this.keys.E)) this.handleInteract();
+    if (Phaser.Input.Keyboard.JustDown(this.keys.R)) this.restartGame();
   }
 }
